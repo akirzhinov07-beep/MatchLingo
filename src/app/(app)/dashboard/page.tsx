@@ -1,5 +1,7 @@
+import Link from "next/link";
+
 import { logoutAction } from "@/server/actions/auth";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage() {
@@ -25,8 +27,11 @@ export default async function DashboardPage() {
           Интересы: {profile?.interests?.join(", ") || "—"}
         </p>
       </div>
+      <Link href="/grammar" className={buttonVariants({ variant: "default" })}>
+        Грамматика
+      </Link>
       <p className="text-sm text-slate-500">
-        Подбор собеседников, грамматика и разбор ошибок скоро появятся здесь.
+        Подбор собеседников и разбор ошибок скоро появятся здесь.
       </p>
       <form action={logoutAction}>
         <Button type="submit" variant="outline">
