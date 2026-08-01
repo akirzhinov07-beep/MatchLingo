@@ -80,6 +80,59 @@ export interface Database {
         };
         Relationships: [];
       };
+      grammar_topics: {
+        Row: {
+          id: string;
+          level: CefrLevel;
+          slug: string;
+          title: string;
+          summary: string | null;
+          content_md: string;
+          sort_order: number;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      external_resources: {
+        Row: {
+          id: string;
+          topic_id: string | null;
+          type: "video" | "article" | "book" | "other";
+          title: string;
+          url: string;
+          source: string | null;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      grammar_exercises: {
+        Row: {
+          id: string;
+          topic_id: string;
+          type: "multiple_choice" | "free_text";
+          prompt: string;
+          options: { id: string; text: string }[] | null;
+          correct_answer: string;
+          explanation: string | null;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      user_exercise_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          exercise_id: string;
+          is_correct: boolean;
+          attempted_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -105,6 +158,23 @@ export interface Database {
           result_level: CefrLevel | null;
           score: number | null;
         };
+      };
+      get_topic_exercises: {
+        Args: { p_topic_id: string };
+        Returns: {
+          id: string;
+          type: "multiple_choice" | "free_text";
+          prompt: string;
+          options: { id: string; text: string }[] | null;
+        }[];
+      };
+      submit_exercise_answer: {
+        Args: { p_exercise_id: string; p_answer: string };
+        Returns: {
+          is_correct: boolean;
+          correct_answer: string;
+          explanation: string | null;
+        }[];
       };
     };
     Enums: {
